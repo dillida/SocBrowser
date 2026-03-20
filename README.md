@@ -10,16 +10,21 @@ A purpose-built desktop browser for SOC analysts, incident responders, and threa
 
 | Platform | Architecture | Download |
 |----------|-------------|----------|
-| **macOS** | Apple Silicon (M1/M2/M3/M4) | [ShieldTier-2.0.0-macos-arm64.dmg](releases/ShieldTier-2.0.0-macos-arm64.dmg) |
-| **Windows** | x64 | Coming soon |
+| **Windows** | x64 | [ShieldTier-2.0.0-windows-x64-setup.msi](releases/ShieldTier-2.0.0-windows-x64-setup.msi) |
+| **macOS** | Apple Silicon (M1/M2/M3/M4) | Coming soon |
 | **Linux** | x64 | Coming soon |
 
-### macOS Installation
+### Windows Installation
 
-1. Download the `.dmg` file
-2. Open the DMG and drag **ShieldTier** to your Applications folder
-3. Launch ShieldTier from Applications
-4. If macOS blocks the app: System Settings → Privacy & Security → click "Open Anyway"
+1. Download the `.msi` file
+2. Double-click to install (requires admin)
+3. Launch **ShieldTier** from Desktop shortcut or Start Menu
+4. Enter your analyst name on first run
+
+### Requirements
+- Windows 10/11 Pro, Enterprise, or Education
+- **Windows Sandbox** (optional — for VM dynamic analysis)
+  - Enable via: Settings → Apps → Optional Features → More Windows Features → Windows Sandbox
 
 ---
 
@@ -28,8 +33,11 @@ A purpose-built desktop browser for SOC analysts, incident responders, and threa
 ### Sandboxed Browser
 Navigate suspicious URLs in complete isolation. No cookies persist. No WebRTC leaks. Private IPs blocked. Every session is ephemeral.
 
+### VM Dynamic Analysis (Windows Sandbox)
+Execute malware samples in isolated Windows Sandbox VMs. The agent monitors process creation, file drops, registry modifications, and service installations — all reported back to ShieldTier with MITRE ATT&CK scoring.
+
 ### Log Analysis with MITRE ATT&CK Detection
-Drop any log file and get instant analysis. The engine maps events against **30+ MITRE ATT&CK techniques** across the full kill chain.
+Drop any log file and get instant analysis. The engine maps events against **28+ MITRE ATT&CK techniques** across the full kill chain.
 
 **Supported formats:** Syslog, Windows EVTX, Microsoft Defender CSV, CEF, JSON/NDJSON, Apache/Nginx, W3C IIS, XML
 
@@ -47,57 +55,46 @@ Drop any log file and get instant analysis. The engine maps events against **30+
 ### Email Forensics
 Parse EML files, inspect headers, check SPF/DKIM/DMARC authentication, score phishing probability, and extract IOCs.
 
+**Phishing detection:**
+- Microsoft SCL header scoring
+- Display name brand impersonation (27+ brands)
+- Typosquat domain detection
+- DMARC bestguesspass detection
+- Suspicious URL domain patterns
+- Hex-encoded URL obfuscation
+
 ### File Analysis
-YARA rules (24 built-in), PE static analysis, entropy detection, cloud sandbox submission (VirusTotal, Hybrid Analysis, Joe Sandbox, Cuckoo).
+Upload and scan files with **55 YARA rules**, PE import pattern analysis (21 suspicious patterns), entropy scoring, and security feature checks.
+
+**YARA detection categories:**
+- Ransomware, Trojans/RATs, Credential Stealers
+- Droppers/Downloaders, Persistence mechanisms
+- Rootkit/Evasion, Cryptominers, Webshells
+- Exploit kits, Document malware, Obfuscation
 
 ### IOC Enrichment
-One-click enrichment via VirusTotal, AbuseIPDB, AlienVault OTX, URLhaus, and WHOIS.
+Enrich file hashes, IPs, domains, and URLs against threat intelligence feeds.
 
-### Live Network Capture
-Real-time HTTP/HTTPS capture with full HAR export.
+### Network Capture
+Full request/response capture with HAR export. Inspect headers, cookies, form data, and response bodies.
 
-### Windows Sandbox Integration (Windows only)
-Submit suspicious files to Windows Sandbox for dynamic analysis with automated behavioral monitoring.
+### Encrypted Chat (ShieldCrypt)
+End-to-end encrypted messaging between analysts using X25519 + XChaCha20-Poly1305.
 
-### Investigation Workspace
-Per-case isolated sessions with full evidence export (HTML/JSON/ZIP).
-
-### Encrypted Team Collaboration
-P2P encrypted chat with XChaCha20-Poly1305 end-to-end encryption.
+### Investigation Reports
+Export findings as HTML, JSON, or ZIP — complete with MITRE ATT&CK mappings, IOC tables, and threat scores.
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Browser Engine | CEF 145 (Chromium) |
-| Native Code | C++20 |
-| UI | React 19 + TypeScript + Tailwind CSS 4 |
-| Packaging | DMG (macOS), MSI (Windows), AppImage (Linux) |
-
----
-
-## System Requirements
-
-| | Minimum | Recommended |
-|---|---------|-------------|
-| **macOS** | macOS 12+ | macOS 14+ |
-| **Windows** | Windows 10 21H2+ | Windows 11 |
-| **RAM** | 4 GB | 8 GB |
-| **Storage** | 500 MB | 1 GB |
-
----
-
-## Feedback & Support
-
-- **Website**: [socbrowser.com](https://socbrowser.com)
-- **Support**: support@socbrowser.com
-
-Built-in feedback form available in Settings → About.
+- **CEF** (Chromium Embedded Framework) — native browser engine
+- **C++ analysis engine** — YARA, PE analysis, shellcode detection, email parsing
+- **React** renderer UI with dark SOC theme
+- **Windows Sandbox** integration for dynamic malware analysis
 
 ---
 
 ## License
 
-ShieldTier is proprietary software. All rights reserved. Trial version available for evaluation.
+Proprietary. © 2024-2026 ShieldTier. All rights reserved.
